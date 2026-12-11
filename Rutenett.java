@@ -41,18 +41,18 @@ class Rutenett {
     }
 
     public void tegnRutenett() {
+        if(antRader == 0) return;
+
+        // Rammen er lik for alle rader, saa den bygges bare en gang
+        String ramme = "+" + "---+".repeat(antKolonner);
+        System.out.println(ramme);
         for(int rad = 0; rad < antRader; rad++) {
-            String ramme = "+";
             String tegn = "|";
             for(int kol = 0; kol < antKolonner; kol++) {
-                ramme += "---+";
-                tegn  += " " + rutene[rad][kol].hentStatusTegn() + " |";
+                tegn += " " + rutene[rad][kol].hentStatusTegn() + " |";
             }
-            System.out.println(ramme);
             System.out.println(tegn);
-            if(rad == antRader-1) {
-                System.out.println(ramme);
-            }
+            System.out.println(ramme);
         }
     }
 
