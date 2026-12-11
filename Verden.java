@@ -15,11 +15,16 @@ class Verden {
     }
 
     public void oppdatering() {
+        // Alle celler maa telle naboene sine foer noen oppdateres,
+        // ellers paavirker nye statuser tellingen i samme generasjon.
         for(int rad = 0; rad < rutenett.antRader; rad++) {
             for(int kol = 0; kol < rutenett.antKolonner; kol++) {
-                Celle celle = rutenett.hentCelle(rad, kol);
-                celle.tellLevendeNaboer();
-                celle.oppdaterStatus();
+                rutenett.hentCelle(rad, kol).tellLevendeNaboer();
+            }
+        }
+        for(int rad = 0; rad < rutenett.antRader; rad++) {
+            for(int kol = 0; kol < rutenett.antKolonner; kol++) {
+                rutenett.hentCelle(rad, kol).oppdaterStatus();
             }
         }
         genNr++;
