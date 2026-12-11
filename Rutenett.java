@@ -1,27 +1,39 @@
+import java.util.Random;
+
 class Rutenett {
     int antRader, antKolonner;
     Celle[][] rutene;
+    private final Random tilfeldig;
 
     Rutenett(int antRader, int antKolonner) {
+        this(antRader, antKolonner, new Random());
+    }
+
+    // Gir mulighet for aa styre tilfeldigheten (f.eks. med fast seed i tester)
+    Rutenett(int antRader, int antKolonner, Random tilfeldig) {
         this.antRader = antRader;
         this.antKolonner = antKolonner;
+        this.tilfeldig = tilfeldig;
         rutene = new Celle[antRader][antKolonner];
     }
 
+    private boolean erInnenfor(int rad, int kol) {
+        return rad >= 0 && rad < antRader && kol >= 0 && kol < antKolonner;
+    }
+
     public void lagCelle(int rad, int kol) {
+        if(!erInnenfor(rad, kol)) {
+            System.out.println("[ERROR] Ugyldige cellekoordinater. Ny celle ikke opprettet.");
+            return;
+        }
         if(rutene[rad][kol] != null) {
             System.out.println("[ERROR] Det finnes en celle paa angitt plass. Ny celle ikke opprettet.");
             return;
         }
         
         Celle nyCelle = new Celle();
-        if(Math.random() <= 0.3333) nyCelle.settLevende();
-        
-        try {
-            rutene[rad][kol] = nyCelle;
-        } catch(ArrayIndexOutOfBoundsException e) {
-            System.out.println("[ERROR] Ugyldige cellekoordinater. Ny celle ikke opprettet.");   
-        }
+        if(tilfeldig.nextDouble() <= 0.3333) nyCelle.settLevende();
+        rutene[rad][kol] = nyCelle;
     }
     
     public void fyllMedTilfeldigeCeller() {
@@ -33,38 +45,29 @@ class Rutenett {
     }
 
     public Celle hentCelle(int rad, int kol) {
-        try {
-            Celle celle = rutene[rad][kol];
-            if(celle == null) throw new NullPointerException();
-            return celle;
-        } catch (Exception e) {
-            // ArrayIndexOutOfBoundsException eller NullointerException
-            return null;
-        }
+        // Gir null for koordinater utenfor brettet eller tomme ruter
+        return erInnenfor(rad, kol) ? rutene[rad][kol] : null;
     }
 
     public void tegnRutenett() {
+        if(antRader == 0) return;
+
+        // Rammen er lik for alle rader, saa den bygges bare en gang
+        String ramme = "+" + "---+".repeat(antKolonner);
+        System.out.println(ramme);
         for(int rad = 0; rad < antRader; rad++) {
-            String ramme = "+";
             String tegn = "|";
             for(int kol = 0; kol < antKolonner; kol++) {
-                ramme += "---+";
-                tegn  += " " + rutene[rad][kol].hentStatusTegn() + " |";
+                tegn += " " + rutene[rad][kol].hentStatusTegn() + " |";
             }
-            System.out.println(ramme);
             System.out.println(tegn);
-            if(rad == antRader-1) {
-                System.out.println(ramme);
-            }
+            System.out.println(ramme);
         }
     }
 
     public void settNaboer(int rad, int kol) {
         Celle celle = hentCelle(rad, kol);
-        
-        try {
-            if(celle == null) throw new NullPointerException();
-        } catch(NullPointerException e) {
+        if(celle == null) {
             System.out.println("[ERROR] Cellen eksisterer ikke, og kan ikke ha naboer.");
             return;
         }

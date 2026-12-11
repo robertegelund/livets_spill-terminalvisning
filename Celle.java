@@ -22,13 +22,12 @@ class Celle{
     }
 
     public void leggTilNabo(Celle nabo) {
-        try {
-            naboer[antNaboer] = nabo;
-            antNaboer++;
-        } catch(ArrayIndexOutOfBoundsException e) {
-            // Kastes en feil hvis det allerede er 8 naboer i arrayet
+        if(antNaboer == naboer.length) {
             System.out.println("Cellen har allerede 8 naboer!");
+            return;
         }
+        naboer[antNaboer] = nabo;
+        antNaboer++;
     }
 
     public void tellLevendeNaboer() {

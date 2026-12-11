@@ -1,9 +1,15 @@
+import java.util.Random;
+
 class Verden {
     Rutenett rutenett;
     int genNr = 0;
     
     Verden(int antRader, int antKolonner) {
-        rutenett = new Rutenett(antRader, antKolonner);
+        this(antRader, antKolonner, new Random());
+    }
+
+    Verden(int antRader, int antKolonner, Random tilfeldig) {
+        rutenett = new Rutenett(antRader, antKolonner, tilfeldig);
         rutenett.fyllMedTilfeldigeCeller();
         rutenett.kobleAlleCeller();
     }
@@ -15,11 +21,16 @@ class Verden {
     }
 
     public void oppdatering() {
+        // Alle celler maa telle naboene sine foer noen oppdateres,
+        // ellers paavirker nye statuser tellingen i samme generasjon.
         for(int rad = 0; rad < rutenett.antRader; rad++) {
             for(int kol = 0; kol < rutenett.antKolonner; kol++) {
-                Celle celle = rutenett.hentCelle(rad, kol);
-                celle.tellLevendeNaboer();
-                celle.oppdaterStatus();
+                rutenett.hentCelle(rad, kol).tellLevendeNaboer();
+            }
+        }
+        for(int rad = 0; rad < rutenett.antRader; rad++) {
+            for(int kol = 0; kol < rutenett.antKolonner; kol++) {
+                rutenett.hentCelle(rad, kol).oppdaterStatus();
             }
         }
         genNr++;
