@@ -1,9 +1,15 @@
+import java.util.Random;
+
 class Verden {
     Rutenett rutenett;
     int genNr = 0;
     
     Verden(int antRader, int antKolonner) {
-        rutenett = new Rutenett(antRader, antKolonner);
+        this(antRader, antKolonner, new Random());
+    }
+
+    Verden(int antRader, int antKolonner, Random tilfeldig) {
+        rutenett = new Rutenett(antRader, antKolonner, tilfeldig);
         rutenett.fyllMedTilfeldigeCeller();
         rutenett.kobleAlleCeller();
     }

@@ -1,10 +1,19 @@
+import java.util.Random;
+
 class Rutenett {
     int antRader, antKolonner;
     Celle[][] rutene;
+    private final Random tilfeldig;
 
     Rutenett(int antRader, int antKolonner) {
+        this(antRader, antKolonner, new Random());
+    }
+
+    // Gir mulighet for aa styre tilfeldigheten (f.eks. med fast seed i tester)
+    Rutenett(int antRader, int antKolonner, Random tilfeldig) {
         this.antRader = antRader;
         this.antKolonner = antKolonner;
+        this.tilfeldig = tilfeldig;
         rutene = new Celle[antRader][antKolonner];
     }
 
@@ -23,7 +32,7 @@ class Rutenett {
         }
         
         Celle nyCelle = new Celle();
-        if(Math.random() <= 0.3333) nyCelle.settLevende();
+        if(tilfeldig.nextDouble() <= 0.3333) nyCelle.settLevende();
         rutene[rad][kol] = nyCelle;
     }
     
